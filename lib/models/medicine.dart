@@ -2,15 +2,14 @@
 class Medicine {
   final String id;
   final String name;
-
-  // Lokasi gambar di folder assets.
-  // Boleh null jika gambar belum tersedia.
+  final String type;
   final String? image;
 
-  // Data opsional, tidak boleh diisi dengan perkiraan.
+  // Rating dan harga boleh kosong jika belum tersedia.
   final double? rating;
   final int? minPrice;
   final int? maxPrice;
+  final String? priceNote;
 
   final String? benefits;
   final String? ingredients;
@@ -19,32 +18,37 @@ class Medicine {
   final String? netWeight;
 
   final String? bpomNumber;
+  final String bpomStatus;
   final String halalStatus;
 
-  // Toko hanya dimasukkan setelah keberadaan produk dikonfirmasi.
+  // Toko referensi. Stok tidak otomatis dianggap tersedia.
   final List<MedicineStore> stores;
 
-  // Sumber yang digunakan untuk memverifikasi informasi produk.
   final List<String> sourceUrls;
   final DateTime? lastVerified;
+  final String verificationNote;
 
   const Medicine({
     required this.id,
     required this.name,
+    required this.type,
     this.image,
     this.rating,
     this.minPrice,
     this.maxPrice,
+    this.priceNote,
     this.benefits,
     this.ingredients,
     this.usage,
     this.warnings,
     this.netWeight,
     this.bpomNumber,
+    this.bpomStatus = 'Belum diverifikasi',
     this.halalStatus = 'Belum diverifikasi',
     this.stores = const [],
     this.sourceUrls = const [],
     this.lastVerified,
+    this.verificationNote = 'Data awal dari daftar penelitian kelompok.',
   });
 }
 
