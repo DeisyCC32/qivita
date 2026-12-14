@@ -2,31 +2,64 @@
 class Medicine {
   final String id;
   final String name;
-  final String image;
-  final double rating;
-  final double price;
-  final String benefits;
-  final String ingredients;
-  final String usage;
-  final String warnings;
-  final String netWeight;
-  final String bpomNumber;
+
+  // Lokasi gambar di folder assets.
+  // Boleh null jika gambar belum tersedia.
+  final String? image;
+
+  // Data opsional, tidak boleh diisi dengan perkiraan.
+  final double? rating;
+  final int? minPrice;
+  final int? maxPrice;
+
+  final String? benefits;
+  final String? ingredients;
+  final String? usage;
+  final String? warnings;
+  final String? netWeight;
+
+  final String? bpomNumber;
   final String halalStatus;
-  final List<String> stores;
+
+  // Toko hanya dimasukkan setelah keberadaan produk dikonfirmasi.
+  final List<MedicineStore> stores;
+
+  // Sumber yang digunakan untuk memverifikasi informasi produk.
+  final List<String> sourceUrls;
+  final DateTime? lastVerified;
 
   const Medicine({
     required this.id,
     required this.name,
-    required this.image,
-    required this.rating,
-    required this.price,
-    required this.benefits,
-    required this.ingredients,
-    required this.usage,
-    required this.warnings,
-    required this.netWeight,
-    required this.bpomNumber,
-    required this.halalStatus,
-    required this.stores,
+    this.image,
+    this.rating,
+    this.minPrice,
+    this.maxPrice,
+    this.benefits,
+    this.ingredients,
+    this.usage,
+    this.warnings,
+    this.netWeight,
+    this.bpomNumber,
+    this.halalStatus = 'Belum diverifikasi',
+    this.stores = const [],
+    this.sourceUrls = const [],
+    this.lastVerified,
+  });
+}
+
+class MedicineStore {
+  final String name;
+  final String address;
+  final int? minPrice;
+  final int? maxPrice;
+  final String availability;
+
+  const MedicineStore({
+    required this.name,
+    required this.address,
+    this.minPrice,
+    this.maxPrice,
+    this.availability = 'Belum dikonfirmasi',
   });
 }
