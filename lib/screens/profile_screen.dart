@@ -14,7 +14,7 @@ class ProfileScreen extends StatelessWidget {
         ),
       ),
       body: const Center(
-        child: Text('Halaman profil akan dibuat pada Fase 5.'),
+        child: Text('Halaman profil akan ditampil disini.'),
       ),
     );
   }

@@ -1,5 +1,7 @@
 
 import 'package:flutter/material.dart';
+import 'package:qivita/data/medicine_data.dart';
+import 'package:qivita/models/medicine.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -16,12 +18,15 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ),
+
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
+
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // HEADER
               const Text(
                 'Discover Traditional Chinese Medicine',
                 style: TextStyle(
@@ -30,7 +35,9 @@ class HomeScreen extends StatelessWidget {
                   color: Color(0xFF263B32),
                 ),
               ),
+
               const SizedBox(height: 8),
+
               const Text(
                 'Temukan informasi produk obat tradisional '
                 'Cina yang tersedia di Palembang.',
@@ -39,7 +46,10 @@ class HomeScreen extends StatelessWidget {
                   color: Colors.black54,
                 ),
               ),
+
               const SizedBox(height: 24),
+
+              // WELCOME CARD
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
@@ -47,6 +57,7 @@ class HomeScreen extends StatelessWidget {
                   color: const Color(0xFFE6EFE8),
                   borderRadius: BorderRadius.circular(18),
                 ),
+
                 child: const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -55,7 +66,9 @@ class HomeScreen extends StatelessWidget {
                       size: 36,
                       color: Color(0xFF477C65),
                     ),
+
                     SizedBox(height: 12),
+
                     Text(
                       'Welcome to Qivita',
                       style: TextStyle(
@@ -64,7 +77,9 @@ class HomeScreen extends StatelessWidget {
                         color: Color(0xFF263B32),
                       ),
                     ),
+
                     SizedBox(height: 6),
+
                     Text(
                       'Your guide to traditional Chinese medicine.',
                       style: TextStyle(
@@ -74,7 +89,10 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
               ),
+
               const SizedBox(height: 28),
+
+              // PRODUCT SECTION
               const Text(
                 'Daftar Produk',
                 style: TextStyle(
@@ -82,39 +100,167 @@ class HomeScreen extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const SizedBox(height: 12),
-              Expanded(
-                child: Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.inventory_2_outlined,
-                        size: 52,
-                        color: Colors.grey.shade400,
-                      ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'Katalog sedang dipersiapkan',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      const Text(
-                        'Produk akan ditampilkan setelah '
-                        'informasinya diverifikasi.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.black54),
-                      ),
-                    ],
-                  ),
+
+              const SizedBox(height: 6),
+
+              Text(
+                '${medicineList.length} produk tersedia',
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: Colors.black54,
                 ),
+              ),
+
+              const SizedBox(height: 16),
+
+              // PRODUCT GRID
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final crossAxisCount =
+                      constraints.maxWidth >= 600 ? 3 : 2;
+
+                  return GridView.builder(
+                    shrinkWrap: true,
+                    physics:
+                        const NeverScrollableScrollPhysics(),
+
+                    itemCount: medicineList.length,
+
+                    gridDelegate:
+                        SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: crossAxisCount,
+                      crossAxisSpacing: 14,
+                      mainAxisSpacing: 14,
+                      childAspectRatio: 0.72,
+                    ),
+
+                    itemBuilder: (context, index) {
+                      final medicine = medicineList[index];
+
+                      return MedicineCard(
+                        medicine: medicine,
+                      );
+                    },
+                  );
+                },
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+// PRODUCT CARD
+class MedicineCard extends StatelessWidget {
+  final Medicine medicine;
+
+  const MedicineCard({
+    super.key,
+    required this.medicine,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: const Color(0xFFE5EAE6),
+        ),
+      ),
+
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // PRODUCT IMAGE
+          Expanded(
+            flex: 6,
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+
+              decoration: const BoxDecoration(
+                color: Color(0xFFF5F7F4),
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(16),
+                ),
+              ),
+
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+
+                child: medicine.image != null &&
+                        medicine.image!.isNotEmpty
+                    ? Image.asset(
+                        medicine.image!,
+                        width: double.infinity,
+                        fit: BoxFit.contain,
+
+                        errorBuilder:
+                            (context, error, stackTrace) {
+                          return const Center(
+                            child: Icon(
+                              Icons.broken_image_outlined,
+                              size: 42,
+                              color: Colors.grey,
+                            ),
+                          );
+                        },
+                      )
+                    : const Center(
+                        child: Icon(
+                          Icons.medication_outlined,
+                          size: 42,
+                          color: Color(0xFF477C65),
+                        ),
+                      ),
+              ),
+            ),
+          ),
+
+          // PRODUCT INFORMATION
+          Expanded(
+            flex: 4,
+            child: Padding(
+              padding: const EdgeInsets.all(10),
+
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+
+                children: [
+                  Text(
+                    medicine.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF263B32),
+                    ),
+                  ),
+
+                  const SizedBox(height: 6),
+
+                  Text(
+                    medicine.type,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: Colors.black54,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

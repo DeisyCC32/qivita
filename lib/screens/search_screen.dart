@@ -14,7 +14,7 @@ class SearchScreen extends StatelessWidget {
         ),
       ),
       body: const Center(
-        child: Text('Halaman pencarian akan dibuat pada Fase 4.'),
+        child: Text('Halaman pencarian akan ditampil disini.'),
       ),
     );
   }

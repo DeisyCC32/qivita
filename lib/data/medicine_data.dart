@@ -26,7 +26,7 @@ final List<Medicine> medicineList = [
     id: 'MED001',
     name: 'Pien Tze Huang',
     type: 'Kapsul obat tradisional Tiongkok',
-    image: null,
+    image: 'assets/images/medicines/PienTzeHuang.jpg',
     minPrice: 1650000,
     maxPrice: 1650000,
     priceNote: 'Sekitar Rp1.650.000 per kemasan 6 kapsul.',
@@ -56,7 +56,7 @@ final List<Medicine> medicineList = [
     id: 'MED002',
     name: 'Huang Lien Shang Ching Pien',
     type: 'Tablet herbal',
-    image: null,
+    image: 'assets/images/medicines/HuangLienShangChingPien.jpg',
     priceNote:
         'Daftar awal mencantumkan Rp15.200 untuk 20 tablet; '
         'listing lain sekitar Rp146.500 per dus isi 12 botol. '
@@ -87,7 +87,7 @@ final List<Medicine> medicineList = [
     id: 'MED003',
     name: 'Huo Hsiang Cheng Chi Pien',
     type: 'Tablet herbal',
-    image: null,
+    image: 'assets/images/medicines/HuoHsiangChengChiPien.jpg',
     minPrice: 146500,
     maxPrice: 146500,
     priceNote: 'Sekitar Rp146.500 per dus isi 12 botol.',
@@ -117,7 +117,7 @@ final List<Medicine> medicineList = [
     id: 'MED004',
     name: 'Sha Yao Wan',
     type: 'Pil herbal',
-    image: null,
+    image: 'assets/images/medicines/ShaYaoWan.jpg',
     minPrice: 246100,
     maxPrice: 246100,
     priceNote: 'Sekitar Rp246.100 per kotak isi 12 dus kecil.',
@@ -149,7 +149,7 @@ final List<Medicine> medicineList = [
     id: 'MED005',
     name: 'Wu Chi Pai Feng Wan',
     type: 'Pil herbal tradisional',
-    image: null,
+    image: 'assets/images/medicines/WuChiPaiFengWan.jpg',
     minPrice: 257800,
     maxPrice: 257800,
     priceNote: 'Sekitar Rp257.800, kemasan perlu dipastikan.',
@@ -181,7 +181,7 @@ final List<Medicine> medicineList = [
     id: 'MED006',
     name: 'Ching Fei Yi Huo Pien',
     type: 'Tablet herbal',
-    image: null,
+    image: 'assets/images/medicines/ChingFeiYiHuoPien.jpg',
     benefits:
         'Menurut daftar awal: membantu meredakan keluhan batuk '
         'dan tenggorokan kering.',
@@ -207,7 +207,7 @@ final List<Medicine> medicineList = [
     id: 'MED007',
     name: 'Hsiang Sha Yang Wei Pien',
     type: 'Tablet herbal',
-    image: null,
+    image: 'assets/images/medicines/HsiangShaYangWeiPien.jpg',
     benefits:
         'Menurut daftar awal: membantu meringankan keluhan saluran cerna '
         'seperti sakit perut, mual, dan muntah.',
@@ -233,7 +233,7 @@ final List<Medicine> medicineList = [
     id: 'MED008',
     name: 'Lien Chiao Pai Tu Pien',
     type: 'Tablet herbal',
-    image: null,
+    image: 'assets/images/medicines/LienChiaoPaiTuPien.jpg',
     benefits:
         'Menurut daftar awal: membantu meredakan demam.',
     ingredients:
@@ -258,7 +258,7 @@ final List<Medicine> medicineList = [
     id: 'MED009',
     name: 'Ming Mu Shang Ching Pien',
     type: 'Tablet atau pil herbal',
-    image: null,
+    image: 'assets/images/medicines/MingMuShangChingPien.jpg',
     benefits:
         'Keterangan manfaat dalam daftar awal menyebut keluhan masuk angin, '
         'meriang, dan pusing. Kesesuaian klaim dengan produk perlu diperiksa.',
@@ -284,7 +284,7 @@ final List<Medicine> medicineList = [
     id: 'MED010',
     name: 'Niu Huang Chieh Tu Pien',
     type: 'Tablet herbal',
-    image: null,
+    image: 'assets/images/medicines/NiuHuangChiehTuPien.jpg',
     benefits:
         'Menurut daftar awal: membantu meredakan keluhan tenggorokan.',
     ingredients:
@@ -309,7 +309,7 @@ final List<Medicine> medicineList = [
     id: 'MED011',
     name: 'Chien Chin Chih Tai Wan',
     type: 'Pil herbal',
-    image: null,
+    image: 'assets/images/medicines/ChienChinChihTaiWan.jpg',
     benefits:
         'Menurut daftar awal: membantu memelihara kesehatan wanita '
         'dan membantu melancarkan peredaran darah.',
@@ -336,7 +336,7 @@ final List<Medicine> medicineList = [
     id: 'MED012',
     name: 'Fufang Ejiao Jiang',
     type: 'Cairan herbal dalam botol',
-    image: null,
+    image: 'assets/images/medicines/FufangEjiaoJiang.jpg',
     benefits:
         'Menurut daftar awal: membantu memelihara stamina '
         'dan membantu meredakan sakit kepala.',
@@ -364,7 +364,7 @@ final List<Medicine> medicineList = [
     id: 'MED013',
     name: 'Guanxin Shutong Capsule',
     type: 'Kapsul herbal',
-    image: null,
+    image: 'assets/images/medicines/GuanxinShutongCapsule.jpg',
     benefits:
         'Menurut daftar awal: secara tradisional digunakan untuk '
         'membantu melancarkan sirkulasi darah.',
@@ -390,7 +390,7 @@ final List<Medicine> medicineList = [
     id: 'MED014',
     name: 'Tien Ma Mi Huan Su',
     type: 'Kapsul herbal',
-    image: null,
+    image: 'assets/images/medicines/TienMaMiHuanSu.jpg',
     benefits:
         'Menurut daftar awal: produk tradisional yang digunakan '
         'untuk membantu mengatasi keluhan sakit kepala.',
@@ -417,7 +417,7 @@ final List<Medicine> medicineList = [
     id: 'MED015',
     name: 'Babaodan (Ba Bao Dan)',
     type: 'Biji atau pil herbal tradisional',
-    image: null,
+    image: 'assets/images/medicines/Babaodan.jpg',
     minPrice: 1374600,
     maxPrice: 1374600,
     priceNote: 'Sekitar Rp1.374.600 per kotak kecil pada listing awal.',

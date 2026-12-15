@@ -11,7 +11,7 @@ class DetailScreen extends StatelessWidget {
         title: const Text('Detail Produk'),
       ),
       body: const Center(
-        child: Text('Detail produk akan dibuat pada Fase 3.'),
+        child: Text('Detail produk sedang disiapkan.'),
       ),
     );
   }
