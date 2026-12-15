@@ -5,25 +5,33 @@ class Medicine {
   final String type;
   final String? image;
 
-  // Rating dan harga boleh kosong jika belum tersedia.
+  // Informasi kemasan
+  final String? packageQuantity;
+
+  // Rating dan harga
   final double? rating;
   final int? minPrice;
   final int? maxPrice;
   final String? priceNote;
+  final String? priceSource;
+  final String? priceStatus;
 
+  // Informasi produk
   final String? benefits;
   final String? ingredients;
   final String? usage;
   final String? warnings;
   final String? netWeight;
 
+  // Legalitas produk
   final String? bpomNumber;
   final String bpomStatus;
   final String halalStatus;
 
-  // Toko referensi. Stok tidak otomatis dianggap tersedia.
+  // Informasi toko
   final List<MedicineStore> stores;
 
+  // Sumber dan verifikasi
   final List<String> sourceUrls;
   final DateTime? lastVerified;
   final String verificationNote;
@@ -33,22 +41,32 @@ class Medicine {
     required this.name,
     required this.type,
     this.image,
+
+    this.packageQuantity,
+
     this.rating,
     this.minPrice,
     this.maxPrice,
     this.priceNote,
+    this.priceSource,
+    this.priceStatus,
+
     this.benefits,
     this.ingredients,
     this.usage,
     this.warnings,
     this.netWeight,
+
     this.bpomNumber,
     this.bpomStatus = 'Belum diverifikasi',
     this.halalStatus = 'Belum diverifikasi',
+
     this.stores = const [],
+
     this.sourceUrls = const [],
     this.lastVerified,
-    this.verificationNote = 'Data awal dari daftar penelitian kelompok.',
+    this.verificationNote =
+        'Data awal dari daftar penelitian kelompok.',
   });
 }
 
