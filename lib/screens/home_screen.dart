@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:qivita/data/medicine_data.dart';
 import 'package:qivita/models/medicine.dart';
+import 'package:qivita/screens/detail_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -163,104 +164,137 @@ class MedicineCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFFE5EAE6),
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => DetailScreen(
+              medicine: medicine,
+            ),
+          ),
+        );
+      },
+
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: const Color(0xFFE5EAE6),
+          ),
         ),
-      ),
 
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // PRODUCT IMAGE
-          Expanded(
-            flex: 6,
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // PRODUCT IMAGE
+            Expanded(
+              flex: 6,
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
 
-              decoration: const BoxDecoration(
-                color: Color(0xFFF5F7F4),
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(16),
+                decoration: const BoxDecoration(
+                  color: Color(0xFFF5F7F4),
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(16),
+                  ),
                 ),
-              ),
 
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
 
-                child: medicine.image != null &&
-                        medicine.image!.isNotEmpty
-                    ? Image.asset(
-                        medicine.image!,
-                        width: double.infinity,
-                        fit: BoxFit.contain,
-
-                        errorBuilder:
-                            (context, error, stackTrace) {
-                          return const Center(
-                            child: Icon(
+                  child: medicine.image != null &&
+                          medicine.image!.isNotEmpty
+                      ? Image.asset(
+                          medicine.image!,
+                          width: double.infinity,
+                          fit: BoxFit.contain,
+                          errorBuilder:
+                              (context, error, stackTrace) {
+                            return const Icon(
                               Icons.broken_image_outlined,
                               size: 42,
                               color: Colors.grey,
-                            ),
-                          );
-                        },
-                      )
-                    : const Center(
-                        child: Icon(
+                            );
+                          },
+                        )
+                      : const Icon(
                           Icons.medication_outlined,
                           size: 42,
                           color: Color(0xFF477C65),
                         ),
+                ),
+              ),
+            ),
+
+            // PRODUCT INFORMATION
+            Expanded(
+              flex: 4,
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+
+                  children: [
+                    Text(
+                      medicine.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF263B32),
                       ),
+                    ),
+
+                    const SizedBox(height: 6),
+
+                    Text(
+                      medicine.type,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: Colors.black54,
+                      ),
+                    ),
+
+                    const SizedBox(height: 6),
+
+                    const Row(
+                      children: [
+                        Text(
+                          'Lihat detail',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: Color(0xFF477C65),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+
+                        SizedBox(width: 4),
+
+                        Icon(
+                          Icons.arrow_forward_rounded,
+                          size: 13,
+                          color: Color(0xFF477C65),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-
-          // PRODUCT INFORMATION
-          Expanded(
-            flex: 4,
-            child: Padding(
-              padding: const EdgeInsets.all(10),
-
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-
-                children: [
-                  Text(
-                    medicine.name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF263B32),
-                    ),
-                  ),
-
-                  const SizedBox(height: 6),
-
-                  Text(
-                    medicine.type,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-
-                    style: const TextStyle(
-                      fontSize: 11,
-                      color: Colors.black54,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
